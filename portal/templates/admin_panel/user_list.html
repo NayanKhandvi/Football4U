@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mt-2 mb-4">
+    <h2 class="fw-bold mb-0">Registered Users ({{ users|length }})</h2>
+    <p class="text-muted mb-0">User accounts created through the portal</p>
+</div>
+
+<div class="f4u-table-wrap">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>User ID</th><th>Username</th><th>Email</th><th>Role</th><th>Date Joined</th><th>Last Login</th></tr></thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td><td><b>{{ u.username }}</b></td><td>{{ u.email }}</td>
+                <td>{% if u.is_staff %}<span class="text-success fw-bold">Administrator</span>{% else %}User{% endif %}</td>
+                <td>{{ u.date_joined|date:'d M Y' }}</td>
+                <td>{% if u.last_login %}{{ u.last_login|date:'d M Y, h:i A' }}{% else %}—{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm mt-4">← Back to Dashboard</a>
+{% endblock %}

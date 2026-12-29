@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-hero mt-2 mb-3">
+    <h1>Fixtures &amp; Results</h1>
+    <p>Upcoming match schedules and completed match results maintained in the portal.</p>
+</div>
+
+<ul class="nav nav-pills mb-4">
+    <li class="nav-item"><a class="nav-link {% if tab == 'upcoming' %}active{% endif %}" href="?tab=upcoming">Upcoming Fixtures</a></li>
+    <li class="nav-item ms-2"><a class="nav-link {% if tab == 'results' %}active{% endif %}" href="?tab=results">Match Results</a></li>
+</ul>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="match-list">
+            {% regroup matches by league.league_name as groups %}
+            {% for group in groups %}
+            <div class="league-head"><span> {{ group.grouper|default:"Other" }}</span><span class="date">{{ group.list.0.match_date|date:'D, d M Y' }}</span></div>
+            {% for m in group.list %}
+            <div class="match-row">
+                <div class="team">{% if m.home_team.logo %}<img src="{% static m.home_team.logo %}" alt="{{ m.home_team.team_name }} logo" class="team-logo sm">{% else %}<span class="crest sm" style="background-color:{{ m.home_team.color }}">{{ m.home_team.initials }}</span>{% endif %}{{ m.home_team.team_name }}</div>
+                {% if m.status == 'FT' %}
+                <div class="score">{{ m.home_score }} - {{ m.away_score }}</div>
+                {% else %}
+                <div class="time">{{ m.match_date|date:'H:i' }}</div>
+                {% endif %}
+                <div class="team away">{{ m.away_team.team_name }}{% if m.away_team.logo %}<img src="{% static m.away_team.logo %}" alt="{{ m.away_team.team_name }} logo" class="team-logo sm">{% else %}<span class="crest sm" style="background-color:{{ m.away_team.color }}">{{ m.away_team.initials }}</span>{% endif %}</div>
+            </div>
+            {% endfor %}
+            {% empty %}
+            <div class="empty-state"><h6>No {% if tab == 'upcoming' %}upcoming fixtures{% else %}results{% endif %} yet</h6><p class="small">The administrator can add matches from the Admin Panel.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

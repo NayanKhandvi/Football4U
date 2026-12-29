@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-hero mt-2 mb-4">
+    <h1>Search Results</h1>
+    <p>Results for "<strong style="color:#008a44">{{ q }}</strong>"</p>
+</div>
+
+{% if teams %}
+<h5 class="section-title mb-3">Clubs</h5>
+<div class="row g-3 mb-4">
+    {% for t in teams %}
+    <div class="col-md-4">
+        <div class="card f4u-card"><div class="card-body d-flex align-items-center gap-3">
+            {% if t.logo %}<img src="{% static t.logo %}" alt="{{ t.team_name }} logo" class="team-logo md">{% else %}<span class="crest" style="background-color:{{ t.color }}">{{ t.initials }}</span>{% endif %}
+            <div class="flex-grow-1">
+                <h6 class="mb-0 fw-bold"><a href="{% url 'club_detail' t.pk %}" class="text-decoration-none text-dark">{{ t.team_name }}</a></h6>
+                <small class="text-muted">{{ t.country }} · {{ t.league }}</small>
+            </div>
+            <span class="badge meta-badge">Club</span>
+        </div></div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if players %}
+<h5 class="section-title mb-3">Players</h5>
+<div class="row g-3 mb-4">
+    {% for p in players %}
+    <div class="col-md-4">
+        <div class="card f4u-card"><div class="card-body d-flex align-items-center gap-3">
+            <span class="p-avatar">{{ p.player_name|first }}</span>
+            <div class="flex-grow-1">
+                <h6 class="mb-0 fw-bold"><a href="{% url 'player_detail' p.pk %}" class="text-decoration-none text-dark">{{ p.player_name }}</a></h6>
+                <small class="text-muted">{{ p.position }} · {{ p.team.team_name }}</small>
+            </div>
+            <span class="badge meta-badge">Player</span>
+        </div></div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if news %}
+<h5 class="section-title mb-3">News</h5>
+<div class="row g-3 mb-4">
+    {% for n in news %}
+    <div class="col-md-4">
+        <div class="card f4u-card"><div class="card-body">
+            <h6 class="fw-bold"><a href="{% url 'news_detail' n.pk %}" class="text-decoration-none text-dark">{{ n.title }}</a></h6>
+            <small class="text-muted">{{ n.category }} · {{ n.date|date:'d M Y' }}</small>
+        </div></div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if not teams and not players and not news %}
+<div class="empty-state">
+    
+    <h6>No results found</h6>
+    <p class="small">Try searching for a different team, player or news topic.</p>
+</div>
+{% endif %}
+{% endblock %}

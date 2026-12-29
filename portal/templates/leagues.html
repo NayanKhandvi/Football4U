@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-hero mt-2 mb-4">
+    <h1>Leagues &amp; Standings</h1>
+    <p>Explore football leagues and view league tables with points, goal difference and recent form.</p>
+</div>
+
+<div class="row g-3">
+    {% for l in leagues %}
+    <div class="col-md-4">
+        <div class="card f4u-card">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <span style="font-size:1.8rem"></span>
+                    <div>
+                        <h6 class="mb-0 fw-bold">{{ l.league_name }}</h6>
+                        <small class="text-muted">{{ l.country }} · Season {{ l.season }}</small>
+                    </div>
+                </div>
+                <p class="text-muted small mt-3 mb-3">{{ l.standings.count }} teams in the table</p>
+                <a href="{% url 'league_detail' l.pk %}" class="btn btn-outline-success btn-sm">View Standings →</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="empty-state"><h6>No leagues available</h6><p class="small">Leagues can be added from the Admin Panel.</p></div></div>
+    {% endfor %}
+</div>
+{% endblock %}

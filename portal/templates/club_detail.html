@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card f4u-card mt-2 mb-4">
+    <div class="card-body">
+        <div class="d-flex align-items-center gap-4 flex-wrap">
+            {% if team.logo %}<img src="{% static team.logo %}" alt="{{ team.team_name }} logo" class="team-logo lg">{% else %}<span class="crest" style="background-color:{{ team.color }};width:136px;height:136px;flex-basis:136px;font-size:2rem">{{ team.initials }}</span>{% endif %}
+            <div class="flex-grow-1">
+                <h2 class="mb-0 fw-bold">{{ team.team_name }}</h2>
+                <p class="text-muted mb-0 small">{{ team.country }} · {{ team.league }}</p>
+            </div>
+            {% if user.is_authenticated %}
+            <a href="{% url 'toggle_favourite' team.pk %}" class="btn {% if is_favourite %}btn-fav-active{% else %}btn-outline-warning{% endif %} btn-sm">
+                {% if is_favourite %}★ Favourited{% else %}☆ Add to Favourites{% endif %}
+            </a>
+            {% endif %}
+        </div>
+        <div class="mt-3">
+            <span class="badge meta-badge me-1">Stadium: {{ team.stadium }}</span>
+            <span class="badge meta-badge me-1">Founded: {{ team.founded }}</span>
+            <span class="badge meta-badge">Head Coach: {{ team.coach }}</span>
+        </div>
+    </div>
+</div>
+
+<h5 class="section-title mb-2">Squad Players ({{ players|length }})</h5>
+<div class="row g-3">
+    {% for p in players %}
+    <div class="col-md-4">
+        <div class="card f4u-card">
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="p-avatar">{{ p.player_name|first }}</span>
+                <div>
+                    <div class="pos-label">{{ p.position }}</div>
+                    <h6 class="mb-0 fw-bold">{{ p.player_name }}</h6>
+                    <small class="text-muted">{{ p.nationality }} · Age {{ p.age }}</small>
+                    <div class="mt-1 small"><span class="fw-bold" style="color:#00a651">{{ p.goals }} goals</span> <span class="text-muted">·</span> <span class="fw-bold" style="color:#00a651">{{ p.assists }} assists</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><p class="text-muted small">No player records added for this club yet.</p></div>
+    {% endfor %}
+</div>
+
+<a href="{% url 'clubs' %}" class="btn btn-outline-secondary btn-sm mt-4">← Back to Clubs</a>
+{% endblock %}

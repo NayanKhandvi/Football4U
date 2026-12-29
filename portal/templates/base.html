@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Football 4U — Football Information &amp; Management Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg f4u-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <svg class="ball-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#00a651"/><path d="M24 14l6.5 4.7-2.5 7.6h-8l-2.5-7.6L24 14z" fill="#ffffff"/><path d="M24 3v11M40.5 13.5l-10 5.2M36.5 37l-8.5-10.7M11.5 37l8.5-10.7M7.5 13.5l10 5.2" stroke="#ffffff" stroke-width="2" fill="none"/></svg>
+            Football <span style="color:#00a651">4U</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'clubs' %}">Clubs</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'players' %}">Players</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'leagues' %}">Leagues</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'fixtures' %}">Fixtures &amp; Results</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'news' %}">News</a></li>
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'favourites' %}">★ Favourites</a></li>
+                {% endif %}
+                {% if user.is_staff %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'admin_dashboard' %}">Admin Panel</a></li>
+                {% endif %}
+            </ul>
+            <form class="d-flex me-3" method="get" action="{% url 'search' %}">
+                <input class="form-control form-control-sm" type="search" name="q" placeholder="Search teams, players, news…" value="{{ request.GET.q }}">
+            </form>
+            {% if user.is_authenticated %}
+            <div class="dropdown">
+                <button class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                    {{ user.username }}{% if user.is_staff %} <span class="badge" style="background:#e6f7ee;color:#008a44">Admin</span>{% endif %}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="{% url 'favourites' %}">★ My Favourites</a></li>
+                    {% if user.is_staff %}<li><a class="dropdown-item" href="{% url 'admin_dashboard' %}">Admin Panel</a></li>{% endif %}
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button class="dropdown-item" type="submit">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+            {% else %}
+            <a class="btn btn-outline-secondary btn-sm me-2" href="{% url 'login' %}">Login</a>
+            <a class="btn btn-success btn-sm me-2" href="{% url 'register' %}">Register</a>
+            <a class="btn btn-dark btn-sm" href="{% url 'admin_login' %}">Admin Login</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- ===================== MESSAGES ===================== -->
+<div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ===================== PAGE CONTENT ===================== -->
+<main class="container py-4">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="f4u-footer mt-5">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <h5 class="fw-bold">Football <span style="color:#00a651">4U</span></h5>
+                <p class="small">A Football Information and Management Portal — a central platform for football enthusiasts to explore clubs, players, leagues, fixtures, results and news.</p>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'clubs' %}">Football Clubs</a></li>
+                    <li><a href="{% url 'players' %}">Player Profiles</a></li>
+                    <li><a href="{% url 'leagues' %}">Leagues &amp; Standings</a></li>
+                    <li><a href="{% url 'fixtures' %}">Fixtures &amp; Results</a></li>
+                    <li><a href="{% url 'news' %}">News &amp; Articles</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6 class="fw-bold">About Football 4U</h6>
+                <p class="small">Your central place for football — club profiles, player stats, league tables, fixtures, results and news, all in one simple portal.</p>
+            </div>
+        </div>
+    </div>
+    <div class="text-center py-3 border-top small">
+        Football 4U — Football Information &amp; Management Portal
+    </div>
+</footer>
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<script>
+    // Show / Hide password buttons (kept inline so they always work)
+    document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.getAttribute('data-target'));
+            if (!input) return;
+            var label = btn.querySelector('.toggle-label');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.setAttribute('aria-pressed', 'true');
+                btn.setAttribute('aria-label', 'Hide password');
+                if (label) label.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                btn.setAttribute('aria-pressed', 'false');
+                btn.setAttribute('aria-label', 'Show password');
+                if (label) label.textContent = 'Show';
+            }
+        });
+    });
+</script>
+</body>
+</html>

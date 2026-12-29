@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 auth-card">
+        <div class="card f4u-card">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Create Account</h3>
+                <p class="text-muted small mb-4">Register to save favourite teams and access personalised features.</p>
+
+                {% if form.errors %}
+                <div class="alert alert-danger">Please correct the errors below and try again.</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {% if field.name == 'password1' or field.name == 'password2' %}
+                        <div class="input-group">
+                            {{ field }}
+                            <button type="button" class="btn btn-outline-secondary btn-password-toggle" data-toggle-password data-target="{{ field.id_for_label }}" aria-pressed="false" aria-label="Show password"><span class="toggle-label">Show</span></button>
+                        </div>
+                        {% else %}
+                        {{ field }}
+                        {% endif %}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                        {% if field.help_text %}<div class="form-text text-muted">{{ field.help_text }}</div>{% endif %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-success w-100">Create Account</button>
+                </form>
+
+                <p class="text-muted small mt-3 mb-0">
+                    Already have an account? <a href="{% url 'login' %}" class="text-success">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

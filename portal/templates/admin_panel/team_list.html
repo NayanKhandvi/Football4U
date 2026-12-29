@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mt-2 mb-4">
+    <div><h2 class="fw-bold mb-0">Teams ({{ teams|length }})</h2><p class="text-muted mb-0">Football club records</p></div>
+    <a href="{% url 'admin_team_add' %}" class="btn btn-success">+ Add Team</a>
+</div>
+
+<div class="f4u-table-wrap">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Club</th><th>Country</th><th>League</th><th>Stadium</th><th>Founded</th><th>Coach</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for t in teams %}
+            <tr>
+                <td><div class="d-flex align-items-center gap-2">{% if t.logo %}<img src="{% static t.logo %}" alt="" class="team-logo admin">{% else %}<span class="crest sm" style="background-color:{{ t.color }}">{{ t.initials }}</span>{% endif %}<b>{{ t.team_name }}</b></div></td>
+                <td>{{ t.country }}</td><td>{{ t.league }}</td><td>{{ t.stadium }}</td><td>{{ t.founded }}</td><td>{{ t.coach }}</td>
+                <td>
+                    <a href="{% url 'admin_team_edit' t.pk %}" class="btn btn-outline-info btn-sm">Edit</a>
+                    <a href="{% url 'admin_team_delete' t.pk %}" class="btn btn-outline-danger btn-sm" data-confirm="Delete {{ t.team_name }}? This cannot be undone.">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center text-muted py-4">No teams yet. Add your first team.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm mt-4">← Back to Dashboard</a>
+{% endblock %}

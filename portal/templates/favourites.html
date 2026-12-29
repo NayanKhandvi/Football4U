@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-hero mt-2 mb-4">
+    <h1>★ My Favourite Teams</h1>
+    <p>Teams you have saved. Tap the star on any club card to add or remove it here.</p>
+</div>
+
+<div class="row g-3">
+    {% for f in favourites %}
+    <div class="col-md-4 col-sm-6">
+        <div class="card f4u-card">
+            <div class="card-body">
+                <div class="text-center mb-2">
+                    {% if f.team.logo %}<img src="{% static f.team.logo %}" alt="{{ f.team.team_name }} logo" class="team-logo" style="width:104px;height:104px">{% else %}<span class="crest mx-auto" style="background-color:{{ f.team.color }};width:104px;height:104px;flex-basis:104px;font-size:1.4rem">{{ f.team.initials }}</span>{% endif %}
+                </div>
+                <h6 class="text-center mb-1 fw-bold">{{ f.team.team_name }}</h6>
+                <p class="text-center text-muted small mb-2">{{ f.team.country }}</p>
+                <div class="text-center mb-3">
+                    <span class="badge meta-badge me-1">{{ f.team.league }}</span>
+                    <span class="badge meta-badge">{{ f.team.stadium }}</span>
+                </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{% url 'club_detail' f.team.pk %}" class="btn btn-outline-success btn-sm">View Details</a>
+                    <a href="{% url 'toggle_favourite' f.team.pk %}" class="btn btn-fav-active btn-sm">★ Remove</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="empty-state">
+            
+            <h6>No favourite teams yet</h6>
+            <p class="small">Visit the Clubs page and tap the star on a club to save it here.</p>
+            <a href="{% url 'clubs' %}" class="btn btn-success btn-sm mt-2">Browse Clubs</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

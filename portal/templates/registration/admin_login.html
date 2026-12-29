@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 auth-card">
+        <div class="card f4u-card">
+            <div class="card-body p-4">
+                <div class="text-center mb-3">
+                    
+                    <h3 class="fw-bold mb-1 mt-2">Admin Login</h3>
+                    <span class="badge meta-badge">Administrators only</span>
+                </div>
+                <p class="text-muted small mb-4 text-center">This page is only for administrator accounts. Regular users, please use the normal Login page.</p>
+
+                {% if form.errors %}
+                <div class="alert alert-danger">Invalid username or password. Please try again.</div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label" for="id_username">Admin Username</label>
+                        <input type="text" name="username" id="id_username" class="form-control" autocomplete="username" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="id_password">Password</label>
+                        <div class="input-group">
+                            <input type="password" name="password" id="id_password" class="form-control" autocomplete="current-password" required>
+                            <button type="button" class="btn btn-outline-secondary btn-password-toggle" data-toggle-password data-target="id_password" aria-pressed="false" aria-label="Show password"><span class="toggle-label">Show</span></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100">Login as Admin</button>
+                </form>
+
+                <hr>
+                <p class="text-muted small mb-2">Not an administrator?</p>
+                <a href="{% url 'login' %}" class="btn btn-outline-success w-100 btn-sm">Regular User Login</a>
+                <p class="text-muted small mt-3 mb-0">
+                    Don't have an account? <a href="{% url 'register' %}" class="text-success">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

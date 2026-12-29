@@ -1,0 +1,5 @@
+# Football 4U — Python Dependencies
+# Install with:  pip install -r requirements.txt
+
+Django==5.0.14
+PyMySQL==1.1.1

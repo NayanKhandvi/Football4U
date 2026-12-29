@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card f4u-card mt-2">
+    <div class="card-body">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+            <span class="p-avatar" style="width:68px;height:68px;font-size:1.5rem;flex-basis:68px">{{ player.player_name|first }}</span>
+            <div class="flex-grow-1">
+                <div class="pos-label">{{ player.position }}</div>
+                <h2 class="mb-0 fw-bold">{{ player.player_name }}</h2>
+                <p class="text-muted mb-0 small">
+                    {% if player.team.logo %}<img src="{% static player.team.logo %}" alt="" class="team-logo xs me-1">{% endif %}<a href="{% url 'club_detail' player.team.pk %}" class="text-decoration-none" style="color:#00a651">{{ player.team.team_name }}</a>
+                    · {{ player.nationality }} · Age {{ player.age }}
+                </p>
+            </div>
+            <div class="d-flex gap-4 text-center">
+                <div><b class="fs-3" style="color:#00a651">{{ player.goals }}</b><div class="text-muted small text-uppercase">Goals</div></div>
+                <div><b class="fs-3" style="color:#00a651">{{ player.assists }}</b><div class="text-muted small text-uppercase">Assists</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card f4u-card mt-3">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Profile Details</h6>
+        <table class="table table-bordered mb-0">
+            <tr><th style="width:200px;background:#fafafa">Full Name</th><td>{{ player.player_name }}</td></tr>
+            <tr><th style="background:#fafafa">Team</th><td>{% if player.team.logo %}<img src="{% static player.team.logo %}" alt="" class="team-logo xs me-2">{% endif %}{{ player.team.team_name }} ({{ player.team.country }})</td></tr>
+            <tr><th style="background:#fafafa">Position</th><td>{{ player.position }}</td></tr>
+            <tr><th style="background:#fafafa">Nationality</th><td>{{ player.nationality }}</td></tr>
+            <tr><th style="background:#fafafa">Age</th><td>{{ player.age }}</td></tr>
+            <tr><th style="background:#fafafa">Season Goals</th><td>{{ player.goals }}</td></tr>
+            <tr><th style="background:#fafafa">Season Assists</th><td>{{ player.assists }}</td></tr>
+        </table>
+    </div>
+</div>
+
+<a href="{% url 'players' %}" class="btn btn-outline-secondary btn-sm mt-4">← Back to Players</a>
+{% endblock %}

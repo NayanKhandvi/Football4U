@@ -1,0 +1,1601 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "admin@football4u.com",
+      "password": "pbkdf2_sha256$1500000$xhGlZXHZyIz5oGJZ53RFXL$migidcf+gqF6wYXGNrEvSPXrBIE+6L8nclhCEXlwr7o=",
+      "is_staff": true,
+      "is_active": true,
+      "is_superuser": true,
+      "last_login": null,
+      "date_joined": "2026-12-01T10:00:00+05:30"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 1,
+    "fields": {
+      "team_name": "Manchester United",
+      "country": "England",
+      "league": "Premier League",
+      "stadium": "Old Trafford",
+      "founded": 1878,
+      "coach": "Rúben Amorim",
+      "color": "#c70101",
+      "initials": "MU",
+      "logo": "img/teams/MU.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 2,
+    "fields": {
+      "team_name": "Liverpool",
+      "country": "England",
+      "league": "Premier League",
+      "stadium": "Anfield",
+      "founded": 1892,
+      "coach": "Arne Slot",
+      "color": "#c8102e",
+      "initials": "LIV",
+      "logo": "img/teams/LIV.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 3,
+    "fields": {
+      "team_name": "Arsenal",
+      "country": "England",
+      "league": "Premier League",
+      "stadium": "Emirates Stadium",
+      "founded": 1886,
+      "coach": "Mikel Arteta",
+      "color": "#ef0107",
+      "initials": "ARS",
+      "logo": "img/teams/ARS.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 4,
+    "fields": {
+      "team_name": "Chelsea",
+      "country": "England",
+      "league": "Premier League",
+      "stadium": "Stamford Bridge",
+      "founded": 1905,
+      "coach": "Enzo Maresca",
+      "color": "#034694",
+      "initials": "CHE",
+      "logo": "img/teams/CHE.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 5,
+    "fields": {
+      "team_name": "Manchester City",
+      "country": "England",
+      "league": "Premier League",
+      "stadium": "Etihad Stadium",
+      "founded": 1880,
+      "coach": "Pep Guardiola",
+      "color": "#6cabdd",
+      "initials": "MCI",
+      "logo": "img/teams/MCI.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 6,
+    "fields": {
+      "team_name": "Real Madrid",
+      "country": "Spain",
+      "league": "La Liga",
+      "stadium": "Santiago Bernabéu",
+      "founded": 1902,
+      "coach": "Xabi Alonso",
+      "color": "#f7c948",
+      "initials": "RMA",
+      "logo": "img/teams/RMA.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 7,
+    "fields": {
+      "team_name": "FC Barcelona",
+      "country": "Spain",
+      "league": "La Liga",
+      "stadium": "Camp Nou",
+      "founded": 1899,
+      "coach": "Hansi Flick",
+      "color": "#a50044",
+      "initials": "BAR",
+      "logo": "img/teams/BAR.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 8,
+    "fields": {
+      "team_name": "Atlético Madrid",
+      "country": "Spain",
+      "league": "La Liga",
+      "stadium": "Metropolitano",
+      "founded": 1903,
+      "coach": "Diego Simeone",
+      "color": "#cb3524",
+      "initials": "ATM",
+      "logo": "img/teams/ATM.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 9,
+    "fields": {
+      "team_name": "Bayern Munich",
+      "country": "Germany",
+      "league": "Bundesliga",
+      "stadium": "Allianz Arena",
+      "founded": 1900,
+      "coach": "Vincent Kompany",
+      "color": "#dc052d",
+      "initials": "FCB",
+      "logo": "img/teams/FCB.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 10,
+    "fields": {
+      "team_name": "Borussia Dortmund",
+      "country": "Germany",
+      "league": "Bundesliga",
+      "stadium": "Signal Iduna Park",
+      "founded": 1909,
+      "coach": "Niko Kovač",
+      "color": "#fde100",
+      "initials": "BVB",
+      "logo": "img/teams/BVB.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 11,
+    "fields": {
+      "team_name": "Inter Milan",
+      "country": "Italy",
+      "league": "Serie A",
+      "stadium": "San Siro",
+      "founded": 1908,
+      "coach": "Cristian Chivu",
+      "color": "#0068a8",
+      "initials": "INT",
+      "logo": "img/teams/INT.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 12,
+    "fields": {
+      "team_name": "AC Milan",
+      "country": "Italy",
+      "league": "Serie A",
+      "stadium": "San Siro",
+      "founded": 1899,
+      "coach": "Massimiliano Allegri",
+      "color": "#fb090b",
+      "initials": "MIL",
+      "logo": "img/teams/MIL.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 13,
+    "fields": {
+      "team_name": "Paris Saint-Germain",
+      "country": "France",
+      "league": "Ligue 1",
+      "stadium": "Parc des Princes",
+      "founded": 1970,
+      "coach": "Luis Enrique",
+      "color": "#004170",
+      "initials": "PSG",
+      "logo": "img/teams/PSG.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 14,
+    "fields": {
+      "team_name": "Ajax",
+      "country": "Netherlands",
+      "league": "Eredivisie",
+      "stadium": "Johan Cruyff Arena",
+      "founded": 1900,
+      "coach": "Francesco Farioli",
+      "color": "#d2122e",
+      "initials": "AJA",
+      "logo": "img/teams/AJA.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 15,
+    "fields": {
+      "team_name": "Celtic",
+      "country": "Scotland",
+      "league": "Scottish Premiership",
+      "stadium": "Celtic Park",
+      "founded": 1887,
+      "coach": "Wilfried Nancy",
+      "color": "#009b4d",
+      "initials": "CEL",
+      "logo": "img/teams/CEL.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 16,
+    "fields": {
+      "team_name": "Mumbai City FC",
+      "country": "India",
+      "league": "Indian Super League",
+      "stadium": "Mumbai Football Arena",
+      "founded": 2015,
+      "coach": "Petr Kratky",
+      "color": "#1b4f9c",
+      "initials": "MCFC",
+      "logo": "img/teams/MCFC.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 17,
+    "fields": {
+      "team_name": "Mohun Bagan Super Giant",
+      "country": "India",
+      "league": "Indian Super League",
+      "stadium": "Salt Lake Stadium",
+      "founded": 1889,
+      "coach": "José Molina",
+      "color": "#0a7a42",
+      "initials": "MBG",
+      "logo": "img/teams/MBG.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 18,
+    "fields": {
+      "team_name": "Olympique Marseille",
+      "country": "France",
+      "league": "Ligue 1",
+      "stadium": "Stade Vélodrome",
+      "founded": 1899,
+      "coach": "Roberto De Zerbi",
+      "color": "#2faee0",
+      "initials": "OM",
+      "logo": "img/teams/OM.png"
+    }
+  },
+  {
+    "model": "portal.team",
+    "pk": 19,
+    "fields": {
+      "team_name": "Bayer Leverkusen",
+      "country": "Germany",
+      "league": "Bundesliga",
+      "stadium": "BayArena",
+      "founded": 1904,
+      "coach": "Erik ten Hag",
+      "color": "#e32221",
+      "initials": "B04",
+      "logo": "img/teams/B04.png"
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 1,
+    "fields": {
+      "player_name": "Marcus Rashford",
+      "team": 1,
+      "position": "Forward",
+      "nationality": "England",
+      "age": 28,
+      "goals": 11,
+      "assists": 6
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 2,
+    "fields": {
+      "player_name": "Bruno Fernandes",
+      "team": 1,
+      "position": "Midfielder",
+      "nationality": "Portugal",
+      "age": 31,
+      "goals": 9,
+      "assists": 12
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 3,
+    "fields": {
+      "player_name": "Mohamed Salah",
+      "team": 2,
+      "position": "Forward",
+      "nationality": "Egypt",
+      "age": 33,
+      "goals": 19,
+      "assists": 14
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 4,
+    "fields": {
+      "player_name": "Virgil van Dijk",
+      "team": 2,
+      "position": "Defender",
+      "nationality": "Netherlands",
+      "age": 34,
+      "goals": 3,
+      "assists": 1
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 5,
+    "fields": {
+      "player_name": "Bukayo Saka",
+      "team": 3,
+      "position": "Forward",
+      "nationality": "England",
+      "age": 24,
+      "goals": 12,
+      "assists": 9
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 6,
+    "fields": {
+      "player_name": "Martin Ødegaard",
+      "team": 3,
+      "position": "Midfielder",
+      "nationality": "Norway",
+      "age": 27,
+      "goals": 7,
+      "assists": 11
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 7,
+    "fields": {
+      "player_name": "Cole Palmer",
+      "team": 4,
+      "position": "Midfielder",
+      "nationality": "England",
+      "age": 23,
+      "goals": 14,
+      "assists": 10
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 8,
+    "fields": {
+      "player_name": "Erling Haaland",
+      "team": 5,
+      "position": "Forward",
+      "nationality": "Norway",
+      "age": 25,
+      "goals": 22,
+      "assists": 3
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 9,
+    "fields": {
+      "player_name": "Kevin De Bruyne",
+      "team": 5,
+      "position": "Midfielder",
+      "nationality": "Belgium",
+      "age": 34,
+      "goals": 6,
+      "assists": 13
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 10,
+    "fields": {
+      "player_name": "Rodri",
+      "team": 5,
+      "position": "Midfielder",
+      "nationality": "Spain",
+      "age": 29,
+      "goals": 4,
+      "assists": 5
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 11,
+    "fields": {
+      "player_name": "Vinícius Júnior",
+      "team": 6,
+      "position": "Forward",
+      "nationality": "Brazil",
+      "age": 25,
+      "goals": 15,
+      "assists": 9
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 12,
+    "fields": {
+      "player_name": "Jude Bellingham",
+      "team": 6,
+      "position": "Midfielder",
+      "nationality": "England",
+      "age": 22,
+      "goals": 10,
+      "assists": 7
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 13,
+    "fields": {
+      "player_name": "Kylian Mbappé",
+      "team": 6,
+      "position": "Forward",
+      "nationality": "France",
+      "age": 27,
+      "goals": 18,
+      "assists": 6
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 14,
+    "fields": {
+      "player_name": "Lamine Yamal",
+      "team": 7,
+      "position": "Forward",
+      "nationality": "Spain",
+      "age": 18,
+      "goals": 13,
+      "assists": 15
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 15,
+    "fields": {
+      "player_name": "Pedri",
+      "team": 7,
+      "position": "Midfielder",
+      "nationality": "Spain",
+      "age": 23,
+      "goals": 5,
+      "assists": 8
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 16,
+    "fields": {
+      "player_name": "Harry Kane",
+      "team": 9,
+      "position": "Forward",
+      "nationality": "England",
+      "age": 32,
+      "goals": 20,
+      "assists": 7
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 17,
+    "fields": {
+      "player_name": "Jamal Musiala",
+      "team": 9,
+      "position": "Midfielder",
+      "nationality": "Germany",
+      "age": 22,
+      "goals": 11,
+      "assists": 8
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 18,
+    "fields": {
+      "player_name": "Lautaro Martínez",
+      "team": 11,
+      "position": "Forward",
+      "nationality": "Argentina",
+      "age": 28,
+      "goals": 17,
+      "assists": 5
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 19,
+    "fields": {
+      "player_name": "Achraf Hakimi",
+      "team": 13,
+      "position": "Defender",
+      "nationality": "Morocco",
+      "age": 27,
+      "goals": 4,
+      "assists": 10
+    }
+  },
+  {
+    "model": "portal.player",
+    "pk": 20,
+    "fields": {
+      "player_name": "Sunil Chhetri",
+      "team": 16,
+      "position": "Forward",
+      "nationality": "India",
+      "age": 41,
+      "goals": 8,
+      "assists": 3
+    }
+  },
+  {
+    "model": "portal.league",
+    "pk": 1,
+    "fields": {
+      "league_name": "Premier League",
+      "country": "England",
+      "season": "2026–27"
+    }
+  },
+  {
+    "model": "portal.league",
+    "pk": 2,
+    "fields": {
+      "league_name": "La Liga",
+      "country": "Spain",
+      "season": "2026–27"
+    }
+  },
+  {
+    "model": "portal.league",
+    "pk": 3,
+    "fields": {
+      "league_name": "Serie A",
+      "country": "Italy",
+      "season": "2026–27"
+    }
+  },
+  {
+    "model": "portal.league",
+    "pk": 4,
+    "fields": {
+      "league_name": "Bundesliga",
+      "country": "Germany",
+      "season": "2026–27"
+    }
+  },
+  {
+    "model": "portal.league",
+    "pk": 5,
+    "fields": {
+      "league_name": "Indian Super League",
+      "country": "India",
+      "season": "2026–27"
+    }
+  },
+  {
+    "model": "portal.league",
+    "pk": 6,
+    "fields": {
+      "league_name": "Ligue 1",
+      "country": "France",
+      "season": "2026–27"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 1,
+    "fields": {
+      "league": 1,
+      "team_name": "Arsenal",
+      "played": 18,
+      "won": 13,
+      "drawn": 3,
+      "lost": 2,
+      "goals_for": 34,
+      "goals_against": 14,
+      "form": "WWDWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 2,
+    "fields": {
+      "league": 1,
+      "team_name": "Liverpool",
+      "played": 18,
+      "won": 12,
+      "drawn": 4,
+      "lost": 2,
+      "goals_for": 38,
+      "goals_against": 17,
+      "form": "WDWWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 3,
+    "fields": {
+      "league": 1,
+      "team_name": "Manchester City",
+      "played": 18,
+      "won": 11,
+      "drawn": 4,
+      "lost": 3,
+      "goals_for": 36,
+      "goals_against": 19,
+      "form": "WDLWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 4,
+    "fields": {
+      "league": 1,
+      "team_name": "Chelsea",
+      "played": 18,
+      "won": 10,
+      "drawn": 5,
+      "lost": 3,
+      "goals_for": 31,
+      "goals_against": 20,
+      "form": "DWWWD"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 5,
+    "fields": {
+      "league": 1,
+      "team_name": "Manchester United",
+      "played": 18,
+      "won": 9,
+      "drawn": 3,
+      "lost": 6,
+      "goals_for": 27,
+      "goals_against": 24,
+      "form": "LWLWD"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 6,
+    "fields": {
+      "league": 1,
+      "team_name": "Tottenham Hotspur",
+      "played": 18,
+      "won": 8,
+      "drawn": 4,
+      "lost": 6,
+      "goals_for": 30,
+      "goals_against": 26,
+      "form": "WLDLW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 7,
+    "fields": {
+      "league": 1,
+      "team_name": "Newcastle United",
+      "played": 18,
+      "won": 7,
+      "drawn": 5,
+      "lost": 6,
+      "goals_for": 24,
+      "goals_against": 22,
+      "form": "DDWLW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 8,
+    "fields": {
+      "league": 1,
+      "team_name": "Aston Villa",
+      "played": 18,
+      "won": 7,
+      "drawn": 3,
+      "lost": 8,
+      "goals_for": 22,
+      "goals_against": 27,
+      "form": "LWLDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 9,
+    "fields": {
+      "league": 1,
+      "team_name": "Brighton",
+      "played": 18,
+      "won": 5,
+      "drawn": 6,
+      "lost": 7,
+      "goals_for": 21,
+      "goals_against": 25,
+      "form": "DLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 10,
+    "fields": {
+      "league": 1,
+      "team_name": "West Ham United",
+      "played": 18,
+      "won": 4,
+      "drawn": 4,
+      "lost": 10,
+      "goals_for": 18,
+      "goals_against": 32,
+      "form": "LLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 11,
+    "fields": {
+      "league": 2,
+      "team_name": "Real Madrid",
+      "played": 18,
+      "won": 14,
+      "drawn": 2,
+      "lost": 2,
+      "goals_for": 40,
+      "goals_against": 15,
+      "form": "WWWWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 12,
+    "fields": {
+      "league": 2,
+      "team_name": "FC Barcelona",
+      "played": 18,
+      "won": 12,
+      "drawn": 3,
+      "lost": 3,
+      "goals_for": 38,
+      "goals_against": 19,
+      "form": "WDWLW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 13,
+    "fields": {
+      "league": 2,
+      "team_name": "Atlético Madrid",
+      "played": 18,
+      "won": 10,
+      "drawn": 5,
+      "lost": 3,
+      "goals_for": 28,
+      "goals_against": 16,
+      "form": "DWDWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 14,
+    "fields": {
+      "league": 2,
+      "team_name": "Athletic Club",
+      "played": 18,
+      "won": 9,
+      "drawn": 4,
+      "lost": 5,
+      "goals_for": 24,
+      "goals_against": 19,
+      "form": "WLWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 15,
+    "fields": {
+      "league": 2,
+      "team_name": "Girona",
+      "played": 18,
+      "won": 8,
+      "drawn": 3,
+      "lost": 7,
+      "goals_for": 25,
+      "goals_against": 24,
+      "form": "LWWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 16,
+    "fields": {
+      "league": 2,
+      "team_name": "Real Sociedad",
+      "played": 18,
+      "won": 7,
+      "drawn": 5,
+      "lost": 6,
+      "goals_for": 20,
+      "goals_against": 21,
+      "form": "DDWLL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 17,
+    "fields": {
+      "league": 2,
+      "team_name": "Villarreal",
+      "played": 18,
+      "won": 6,
+      "drawn": 5,
+      "lost": 7,
+      "goals_for": 22,
+      "goals_against": 25,
+      "form": "DLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 18,
+    "fields": {
+      "league": 2,
+      "team_name": "Sevilla",
+      "played": 18,
+      "won": 4,
+      "drawn": 4,
+      "lost": 10,
+      "goals_for": 16,
+      "goals_against": 29,
+      "form": "LLDLW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 19,
+    "fields": {
+      "league": 3,
+      "team_name": "Inter Milan",
+      "played": 18,
+      "won": 13,
+      "drawn": 3,
+      "lost": 2,
+      "goals_for": 32,
+      "goals_against": 13,
+      "form": "WWWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 20,
+    "fields": {
+      "league": 3,
+      "team_name": "AC Milan",
+      "played": 18,
+      "won": 11,
+      "drawn": 4,
+      "lost": 3,
+      "goals_for": 29,
+      "goals_against": 17,
+      "form": "WDWWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 21,
+    "fields": {
+      "league": 3,
+      "team_name": "Napoli",
+      "played": 18,
+      "won": 10,
+      "drawn": 5,
+      "lost": 3,
+      "goals_for": 27,
+      "goals_against": 16,
+      "form": "DWWDD"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 22,
+    "fields": {
+      "league": 3,
+      "team_name": "Juventus",
+      "played": 18,
+      "won": 9,
+      "drawn": 5,
+      "lost": 4,
+      "goals_for": 25,
+      "goals_against": 18,
+      "form": "WDWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 23,
+    "fields": {
+      "league": 3,
+      "team_name": "AS Roma",
+      "played": 18,
+      "won": 8,
+      "drawn": 4,
+      "lost": 6,
+      "goals_for": 24,
+      "goals_against": 22,
+      "form": "LWDWL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 24,
+    "fields": {
+      "league": 3,
+      "team_name": "Lazio",
+      "played": 18,
+      "won": 7,
+      "drawn": 4,
+      "lost": 7,
+      "goals_for": 21,
+      "goals_against": 24,
+      "form": "WLDLW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 25,
+    "fields": {
+      "league": 3,
+      "team_name": "Atalanta",
+      "played": 18,
+      "won": 6,
+      "drawn": 5,
+      "lost": 7,
+      "goals_for": 23,
+      "goals_against": 26,
+      "form": "DLWLL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 26,
+    "fields": {
+      "league": 3,
+      "team_name": "Fiorentina",
+      "played": 18,
+      "won": 4,
+      "drawn": 3,
+      "lost": 11,
+      "goals_for": 15,
+      "goals_against": 31,
+      "form": "LLLWD"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 27,
+    "fields": {
+      "league": 4,
+      "team_name": "Bayern Munich",
+      "played": 17,
+      "won": 13,
+      "drawn": 3,
+      "lost": 1,
+      "goals_for": 42,
+      "goals_against": 14,
+      "form": "WWWWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 28,
+    "fields": {
+      "league": 4,
+      "team_name": "Borussia Dortmund",
+      "played": 17,
+      "won": 10,
+      "drawn": 4,
+      "lost": 3,
+      "goals_for": 33,
+      "goals_against": 19,
+      "form": "WDWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 29,
+    "fields": {
+      "league": 4,
+      "team_name": "Bayer Leverkusen",
+      "played": 17,
+      "won": 9,
+      "drawn": 5,
+      "lost": 3,
+      "goals_for": 30,
+      "goals_against": 20,
+      "form": "DWDWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 30,
+    "fields": {
+      "league": 4,
+      "team_name": "RB Leipzig",
+      "played": 17,
+      "won": 8,
+      "drawn": 4,
+      "lost": 5,
+      "goals_for": 26,
+      "goals_against": 22,
+      "form": "WLWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 31,
+    "fields": {
+      "league": 4,
+      "team_name": "VfB Stuttgart",
+      "played": 17,
+      "won": 7,
+      "drawn": 4,
+      "lost": 6,
+      "goals_for": 24,
+      "goals_against": 24,
+      "form": "LWDWL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 32,
+    "fields": {
+      "league": 4,
+      "team_name": "Eintracht Frankfurt",
+      "played": 17,
+      "won": 6,
+      "drawn": 5,
+      "lost": 6,
+      "goals_for": 25,
+      "goals_against": 26,
+      "form": "DDWLL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 33,
+    "fields": {
+      "league": 4,
+      "team_name": "SC Freiburg",
+      "played": 17,
+      "won": 5,
+      "drawn": 4,
+      "lost": 8,
+      "goals_for": 18,
+      "goals_against": 27,
+      "form": "LLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 34,
+    "fields": {
+      "league": 4,
+      "team_name": "VfL Wolfsburg",
+      "played": 17,
+      "won": 3,
+      "drawn": 4,
+      "lost": 10,
+      "goals_for": 14,
+      "goals_against": 30,
+      "form": "LLDLL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 35,
+    "fields": {
+      "league": 6,
+      "team_name": "Paris Saint-Germain",
+      "played": 18,
+      "won": 14,
+      "drawn": 3,
+      "lost": 1,
+      "goals_for": 39,
+      "goals_against": 12,
+      "form": "WWWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 36,
+    "fields": {
+      "league": 6,
+      "team_name": "Olympique Marseille",
+      "played": 18,
+      "won": 11,
+      "drawn": 4,
+      "lost": 3,
+      "goals_for": 33,
+      "goals_against": 19,
+      "form": "WDWWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 37,
+    "fields": {
+      "league": 6,
+      "team_name": "AS Monaco",
+      "played": 18,
+      "won": 10,
+      "drawn": 4,
+      "lost": 4,
+      "goals_for": 30,
+      "goals_against": 20,
+      "form": "DWDWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 38,
+    "fields": {
+      "league": 6,
+      "team_name": "LOSC Lille",
+      "played": 18,
+      "won": 9,
+      "drawn": 5,
+      "lost": 4,
+      "goals_for": 26,
+      "goals_against": 18,
+      "form": "WDWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 39,
+    "fields": {
+      "league": 6,
+      "team_name": "Olympique Lyon",
+      "played": 18,
+      "won": 8,
+      "drawn": 4,
+      "lost": 6,
+      "goals_for": 25,
+      "goals_against": 22,
+      "form": "LWDWL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 40,
+    "fields": {
+      "league": 6,
+      "team_name": "OGC Nice",
+      "played": 18,
+      "won": 7,
+      "drawn": 5,
+      "lost": 6,
+      "goals_for": 22,
+      "goals_against": 21,
+      "form": "DDWLL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 41,
+    "fields": {
+      "league": 6,
+      "team_name": "Stade Rennais",
+      "played": 18,
+      "won": 6,
+      "drawn": 4,
+      "lost": 8,
+      "goals_for": 20,
+      "goals_against": 25,
+      "form": "LLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 42,
+    "fields": {
+      "league": 6,
+      "team_name": "RC Strasbourg",
+      "played": 18,
+      "won": 4,
+      "drawn": 4,
+      "lost": 10,
+      "goals_for": 16,
+      "goals_against": 28,
+      "form": "LLDLL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 43,
+    "fields": {
+      "league": 5,
+      "team_name": "Mohun Bagan Super Giant",
+      "played": 14,
+      "won": 10,
+      "drawn": 2,
+      "lost": 2,
+      "goals_for": 26,
+      "goals_against": 11,
+      "form": "WWWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 44,
+    "fields": {
+      "league": 5,
+      "team_name": "Mumbai City FC",
+      "played": 14,
+      "won": 9,
+      "drawn": 3,
+      "lost": 2,
+      "goals_for": 24,
+      "goals_against": 13,
+      "form": "WDWWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 45,
+    "fields": {
+      "league": 5,
+      "team_name": "Bengaluru FC",
+      "played": 14,
+      "won": 8,
+      "drawn": 3,
+      "lost": 3,
+      "goals_for": 21,
+      "goals_against": 14,
+      "form": "WDLWW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 46,
+    "fields": {
+      "league": 5,
+      "team_name": "FC Goa",
+      "played": 14,
+      "won": 7,
+      "drawn": 4,
+      "lost": 3,
+      "goals_for": 20,
+      "goals_against": 15,
+      "form": "DWDWD"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 47,
+    "fields": {
+      "league": 5,
+      "team_name": "Kerala Blasters",
+      "played": 14,
+      "won": 6,
+      "drawn": 3,
+      "lost": 5,
+      "goals_for": 18,
+      "goals_against": 18,
+      "form": "LWWDW"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 48,
+    "fields": {
+      "league": 5,
+      "team_name": "Odisha FC",
+      "played": 14,
+      "won": 5,
+      "drawn": 4,
+      "lost": 5,
+      "goals_for": 16,
+      "goals_against": 17,
+      "form": "DLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 49,
+    "fields": {
+      "league": 5,
+      "team_name": "East Bengal FC",
+      "played": 14,
+      "won": 4,
+      "drawn": 3,
+      "lost": 7,
+      "goals_for": 13,
+      "goals_against": 20,
+      "form": "LLWDL"
+    }
+  },
+  {
+    "model": "portal.standing",
+    "pk": 50,
+    "fields": {
+      "league": 5,
+      "team_name": "Chennaiyin FC",
+      "played": 14,
+      "won": 2,
+      "drawn": 3,
+      "lost": 9,
+      "goals_for": 10,
+      "goals_against": 24,
+      "form": "LLDLL"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 1,
+    "fields": {
+      "home_team": 2,
+      "away_team": 3,
+      "league": 1,
+      "match_date": "2026-12-27T21:30:00+05:30",
+      "home_score": 2,
+      "away_score": 1,
+      "status": "FT"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 2,
+    "fields": {
+      "home_team": 6,
+      "away_team": 7,
+      "league": 2,
+      "match_date": "2026-12-26T20:00:00+05:30",
+      "home_score": 3,
+      "away_score": 1,
+      "status": "FT"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 3,
+    "fields": {
+      "home_team": 5,
+      "away_team": 4,
+      "league": 1,
+      "match_date": "2026-12-26T18:30:00+05:30",
+      "home_score": 2,
+      "away_score": 0,
+      "status": "FT"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 4,
+    "fields": {
+      "home_team": 9,
+      "away_team": 10,
+      "league": 4,
+      "match_date": "2026-12-20T19:00:00+05:30",
+      "home_score": 4,
+      "away_score": 2,
+      "status": "FT"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 5,
+    "fields": {
+      "home_team": 11,
+      "away_team": 12,
+      "league": 3,
+      "match_date": "2026-12-20T17:00:00+05:30",
+      "home_score": 1,
+      "away_score": 0,
+      "status": "FT"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 6,
+    "fields": {
+      "home_team": 16,
+      "away_team": 17,
+      "league": 5,
+      "match_date": "2026-12-24T19:30:00+05:30",
+      "home_score": 2,
+      "away_score": 1,
+      "status": "FT"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 7,
+    "fields": {
+      "home_team": 1,
+      "away_team": 2,
+      "league": 1,
+      "match_date": "2027-01-03T20:00:00+05:30",
+      "home_score": null,
+      "away_score": null,
+      "status": "Upcoming"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 8,
+    "fields": {
+      "home_team": 7,
+      "away_team": 8,
+      "league": 2,
+      "match_date": "2027-01-04T21:00:00+05:30",
+      "home_score": null,
+      "away_score": null,
+      "status": "Upcoming"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 9,
+    "fields": {
+      "home_team": 3,
+      "away_team": 5,
+      "league": 1,
+      "match_date": "2027-01-10T18:30:00+05:30",
+      "home_score": null,
+      "away_score": null,
+      "status": "Upcoming"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 10,
+    "fields": {
+      "home_team": 13,
+      "away_team": 18,
+      "league": 6,
+      "match_date": "2027-01-11T20:45:00+05:30",
+      "home_score": null,
+      "away_score": null,
+      "status": "Upcoming"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 11,
+    "fields": {
+      "home_team": 9,
+      "away_team": 19,
+      "league": 4,
+      "match_date": "2027-01-17T19:00:00+05:30",
+      "home_score": null,
+      "away_score": null,
+      "status": "Upcoming"
+    }
+  },
+  {
+    "model": "portal.match",
+    "pk": 12,
+    "fields": {
+      "home_team": 6,
+      "away_team": 8,
+      "league": 2,
+      "match_date": "2027-01-18T21:00:00+05:30",
+      "home_score": null,
+      "away_score": null,
+      "status": "Upcoming"
+    }
+  },
+  {
+    "model": "portal.news",
+    "pk": 1,
+    "fields": {
+      "title": "El Clásico Delight: Real Madrid Stun Barcelona in Five-Goal Thriller",
+      "category": "Match Report",
+      "excerpt": "Real Madrid edged a pulsating El Clásico 3–1 at the Bernabéu, with Mbappé and Vinícius Júnior combining to sink Barcelona in a night that will live long in the memory.",
+      "body": "Real Madrid produced a statement performance at the Santiago Bernabéu, defeating FC Barcelona 3–1 in a breathless El Clásico. Kylian Mbappé opened the scoring midway through the first half, finishing a sweeping counter-attack, before Vinícius Júnior doubled the lead just before the interval.\n\nBarcelona responded after the break through Lamine Yamal, who curled home a stunning effort to set up a tense finale. But Jude Bellingham settled the contest late on, rising highest to head in a corner and spark wild celebrations among the home supporters.\n\nThe victory extends Madrid's advantage at the top of La Liga, while Barcelona will rue missed chances in a game that swung dramatically from end to end.",
+      "author": "Football 4U Desk",
+      "date": "2026-12-27",
+      "color": "#f7c948"
+    }
+  },
+  {
+    "model": "portal.news",
+    "pk": 2,
+    "fields": {
+      "title": "Title Race Heats Up: Arsenal Hold Firm at the Summit",
+      "category": "Premier League",
+      "excerpt": "Arsenal remain top of the Premier League despite a narrow defeat at Anfield, with Liverpool and Manchester City closing in as the season passes its halfway mark.",
+      "body": "The Premier League title race is delivering exactly the drama fans hoped for. Arsenal sit top of the table at the halfway stage, but Liverpool and Manchester City are breathing down their necks.\n\nMikel Arteta's side have built their position on the league's meanest defence, conceding just 14 goals in 18 matches. Bukayo Saka and Martin Ødegaard have been the creative heartbeat, while the back line has kept 10 clean sheets.\n\nWith Liverpool's Mohamed Salah in unstoppable form and Erling Haaland chasing another Golden Boot, the second half of the season promises a three-way battle for the crown.",
+      "author": "Football 4U Desk",
+      "date": "2026-12-28",
+      "color": "#ef0107"
+    }
+  },
+  {
+    "model": "portal.news",
+    "pk": 3,
+    "fields": {
+      "title": "Haaland Breaks Another Record in City's Routine Win Over Chelsea",
+      "category": "Premier League",
+      "excerpt": "Erling Haaland scored twice as Manchester City swept aside Chelsea 2–0, becoming the fastest player in Premier League history to reach 100 goals.",
+      "body": "Erling Haaland once again rewrote the record books. The Norwegian striker struck twice in Manchester City's 2–0 victory over Chelsea at the Etihad Stadium, reaching 100 Premier League goals in just 94 appearances — the fastest in the competition's history.\n\nCity dominated possession and territory, with Rodri dictating the tempo in midfield. Chelsea, despite flashes from Cole Palmer, struggled to break down a resolute City defence.\n\nPep Guardiola's men now turn their attention to a crucial clash with Arsenal in January, a fixture that could prove decisive in the title race.",
+      "author": "Football 4U Desk",
+      "date": "2026-12-26",
+      "color": "#6cabdd"
+    }
+  },
+  {
+    "model": "portal.news",
+    "pk": 4,
+    "fields": {
+      "title": "Der Klassiker: Bayern Outgun Dortmund in Six-Goal Classic",
+      "category": "Bundesliga",
+      "excerpt": "Bayern Munich beat Borussia Dortmund 4–2 in a thrilling Der Klassiker, with Harry Kane and Jamal Musiala running the show at the Allianz Arena.",
+      "body": "Der Klassiker delivered again. Bayern Munich defeated Borussia Dortmund 4–2 in a pulsating encounter at the Allianz Arena that had everything — goals, drama and end-to-end action.\n\nHarry Kane continued his remarkable season with two goals, while Jamal Musiala dazzled with a mesmerising solo run that ended with a composed finish. Dortmund fought back through their front line but were ultimately outgunned.\n\nThe result keeps Bayern firmly in control of the Bundesliga, opening a gap over their rivals as the winter break approaches.",
+      "author": "Football 4U Desk",
+      "date": "2026-12-21",
+      "color": "#dc052d"
+    }
+  },
+  {
+    "model": "portal.news",
+    "pk": 5,
+    "fields": {
+      "title": "Indian Football on the Rise: Mumbai City Edge Mohun Bagan in ISL Thriller",
+      "category": "Indian Super League",
+      "excerpt": "Mumbai City FC claimed a dramatic 2–1 win over Mohun Bagan Super Giant in a top-of-the-table Indian Super League clash watched by a packed home crowd.",
+      "body": "Indian Super League football served up a classic as Mumbai City FC edged Mohun Bagan Super Giant 2–1 in a top-of-the-table clash at the Mumbai Football Arena.\n\nThe visitors struck first against the run of play, but Mumbai City responded with relentless pressure. A towering header levelled the scores before a stoppage-time winner sent the home fans into raptures.\n\nThe result blows the ISL title race wide open, with Bengaluru FC and FC Goa also in the mix as the season heads into its decisive phase. Indian football continues to grow, with rising attendances and a new generation of homegrown talent making their mark.",
+      "author": "Football 4U Desk",
+      "date": "2026-12-25",
+      "color": "#1b4f9c"
+    }
+  },
+  {
+    "model": "portal.news",
+    "pk": 6,
+    "fields": {
+      "title": "Transfer Window Preview: Five Moves to Watch in January",
+      "category": "Transfers",
+      "excerpt": "With the January transfer window set to open, we look at the biggest rumours and the clubs most likely to spend as the season's second half takes shape.",
+      "body": "The January transfer window is almost upon us, and speculation is already reaching fever pitch. Several top clubs are expected to be active as they look to strengthen for the run-in.\n\nManchester United are reportedly searching for a reliable striker to support their attacking line, while Chelsea continue their rebuild with an eye on defensive reinforcements. In Spain, Barcelona are monitoring midfield options to add depth for the Champions League knockout rounds.\n\nMeanwhile, in the Indian Super League, clubs are expected to target experienced foreign attackers to boost their playoff pushes. As always, the window promises twists, turns and deadline-day drama.",
+      "author": "Football 4U Desk",
+      "date": "2026-12-29",
+      "color": "#22c55e"
+    }
+  }
+]

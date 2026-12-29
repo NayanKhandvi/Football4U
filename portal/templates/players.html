@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-hero mt-2 mb-4">
+    <h1>Player Profiles</h1>
+    <p>Player information — name, team, position, nationality, age and season stats.</p>
+</div>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-4"><input type="text" name="q" class="form-control" placeholder="Search players…" value="{{ q }}"></div>
+    <div class="col-md-3">
+        <select name="position" class="form-select">
+            <option value="">All Positions</option>
+            {% for pos in positions %}<option value="{{ pos }}" {% if pos == position_filter %}selected{% endif %}>{{ pos }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="team" class="form-select">
+            <option value="">All Teams</option>
+            {% for t in teams %}<option value="{{ t.pk }}" {% if t.pk|stringformat:'s' == team_filter %}selected{% endif %}>{{ t.team_name }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-success w-100" type="submit">Filter</button></div>
+</form>
+
+<p class="text-muted small">{{ players|length }} player{{ players|length|pluralize }} found</p>
+
+<div class="row g-3">
+    {% for p in players %}
+    <div class="col-md-4">
+        <div class="card f4u-card">
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="p-avatar">{{ p.player_name|first }}</span>
+                <div class="flex-grow-1">
+                    <div class="pos-label">{{ p.position }}</div>
+                    <h6 class="mb-0 fw-bold"><a href="{% url 'player_detail' p.pk %}" class="text-decoration-none text-dark">{{ p.player_name }}</a></h6>
+                    <small class="text-muted">{{ p.team.team_name }} · {{ p.nationality }} · Age {{ p.age }}</small>
+                    <div class="mt-1 small">
+                        <span class="fw-bold" style="color:#00a651">{{ p.goals }} goals</span>
+                        <span class="text-muted">·</span>
+                        <span class="fw-bold" style="color:#00a651">{{ p.assists }} assists</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="empty-state"><h6>No players found</h6><p class="small">Try a different search or filter.</p></div></div>
+    {% endfor %}
+</div>
+{% endblock %}

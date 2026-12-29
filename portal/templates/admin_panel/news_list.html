@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mt-2 mb-4">
+    <div><h2 class="fw-bold mb-0">News ({{ news_list|length }})</h2><p class="text-muted mb-0">News article records</p></div>
+    <a href="{% url 'admin_news_add' %}" class="btn btn-success">+ Add Article</a>
+</div>
+
+<div class="f4u-table-wrap">
+    <table class="table table-hover align-middle mb-0">
+        <thead><tr><th>Title</th><th>Category</th><th>Date</th><th>Author</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for n in news_list %}
+            <tr>
+                <td style="max-width:420px"><b>{{ n.title }}</b></td>
+                <td>{{ n.category }}</td><td>{{ n.date|date:'d M Y' }}</td><td>{{ n.author }}</td>
+                <td>
+                    <a href="{% url 'admin_news_edit' n.pk %}" class="btn btn-outline-info btn-sm">Edit</a>
+                    <a href="{% url 'admin_news_delete' n.pk %}" class="btn btn-outline-danger btn-sm" data-confirm="Delete this article?">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">No news articles yet. Publish your first article.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary btn-sm mt-4">← Back to Dashboard</a>
+{% endblock %}

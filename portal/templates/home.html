@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ================= WELCOME STRIP ================= -->
+<div class="welcome-strip mt-2">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-7">
+            <h1>Football 4U</h1>
+            <p>Clubs, players, leagues, fixtures, results and news — everything about football in one place.</p>
+            <div class="mt-3">
+                <a href="{% url 'fixtures' %}" class="btn btn-success btn-sm me-2">View Fixtures</a>
+                <a href="{% url 'clubs' %}" class="btn btn-outline-secondary btn-sm">Explore Clubs</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="row text-center g-2">
+                <div class="col-3 welcome-stat"><b>{{ total_teams }}</b><span>Clubs</span></div>
+                <div class="col-3 welcome-stat"><b>{{ total_players }}</b><span>Players</span></div>
+                <div class="col-3 welcome-stat"><b>{{ total_leagues }}</b><span>Leagues</span></div>
+                <div class="col-3 welcome-stat"><b>{{ total_news }}</b><span>News</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MATCHES (Upcoming | Results) ================= -->
+<div class="row g-4 mt-2">
+    <div class="col-lg-6">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="section-title mb-0">Upcoming Fixtures</h5>
+            <a href="{% url 'fixtures' %}" class="small text-decoration-none" style="color:#00a651">All fixtures →</a>
+        </div>
+        <div class="match-list">
+            {% regroup upcoming_fixtures by league.league_name as groups %}
+            {% for group in groups %}
+            <div class="league-head"><span> {{ group.grouper|default:"Other" }}</span><span class="date">{{ group.list.0.match_date|date:'D, d M' }}</span></div>
+            {% for m in group.list %}
+            <div class="match-row">
+                <div class="team">{% if m.home_team.logo %}<img src="{% static m.home_team.logo %}" alt="{{ m.home_team.team_name }} logo" class="team-logo sm">{% else %}<span class="crest sm" style="background-color:{{ m.home_team.color }}">{{ m.home_team.initials }}</span>{% endif %}{{ m.home_team.team_name }}</div>
+                <div class="time">{{ m.match_date|date:'H:i' }}</div>
+                <div class="team away">{{ m.away_team.team_name }}{% if m.away_team.logo %}<img src="{% static m.away_team.logo %}" alt="{{ m.away_team.team_name }} logo" class="team-logo sm">{% else %}<span class="crest sm" style="background-color:{{ m.away_team.color }}">{{ m.away_team.initials }}</span>{% endif %}</div>
+            </div>
+            {% endfor %}
+            {% empty %}
+            <div class="p-3 text-muted small">No upcoming fixtures.</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="section-title mb-0">Latest Results</h5>
+            <a href="{% url 'fixtures' %}?tab=results" class="small text-decoration-none" style="color:#00a651">All results →</a>
+        </div>
+        <div class="match-list">
+            {% regroup latest_results by league.league_name as groups %}
+            {% for group in groups %}
+            <div class="league-head"><span> {{ group.grouper|default:"Other" }}</span><span class="date">{{ group.list.0.match_date|date:'D, d M' }}</span></div>
+            {% for m in group.list %}
+            <div class="match-row">
+                <div class="team">{% if m.home_team.logo %}<img src="{% static m.home_team.logo %}" alt="{{ m.home_team.team_name }} logo" class="team-logo sm">{% else %}<span class="crest sm" style="background-color:{{ m.home_team.color }}">{{ m.home_team.initials }}</span>{% endif %}{{ m.home_team.team_name }}</div>
+                <div class="score">{{ m.home_score }} - {{ m.away_score }}</div>
+                <div class="team away">{{ m.away_team.team_name }}{% if m.away_team.logo %}<img src="{% static m.away_team.logo %}" alt="{{ m.away_team.team_name }} logo" class="team-logo sm">{% else %}<span class="crest sm" style="background-color:{{ m.away_team.color }}">{{ m.away_team.initials }}</span>{% endif %}</div>
+            </div>
+            {% endfor %}
+            {% empty %}
+            <div class="p-3 text-muted small">No results yet.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- ================= STANDINGS PREVIEW + TOP STORIES ================= -->
+<div class="row g-4 mt-2">
+    <div class="col-lg-6">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="section-title mb-0">{{ preview_league.league_name }} — Table</h5>
+            <a href="{% url 'league_detail' preview_league.pk %}" class="small text-decoration-none" style="color:#00a651">Full table →</a>
+        </div>
+        <div class="f4u-table-wrap">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>#</th><th>Team</th><th>P</th><th>GD</th><th>Pts</th><th>Form</th></tr></thead>
+                <tbody>
+                    {% for s in standings_preview %}
+                    <tr class="{% if forloop.counter <= 4 %}zone-ucl{% endif %}">
+                        <td><span class="pos-badge">{{ forloop.counter }}</span></td>
+                        <td class="fw-semibold">{% if s.team_obj.logo %}<img src="{% static s.team_obj.logo %}" alt="" class="team-logo xs me-2">{% endif %}{{ s.team_name }}</td>
+                        <td>{{ s.played }}</td>
+                        <td>{% if s.goal_difference > 0 %}+{% endif %}{{ s.goal_difference }}</td>
+                        <td class="pts">{{ s.points }}</td>
+                        <td>{% for c in s.form %}<span class="fd {{ c }}">{{ c }}</span>{% endfor %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="section-title mb-0">Top Stories</h5>
+            <a href="{% url 'news' %}" class="small text-decoration-none" style="color:#00a651">All news →</a>
+        </div>
+        <div class="d-flex flex-column gap-3">
+            {% for n in top_news %}
+            <a href="{% url 'news_detail' n.pk %}" class="text-decoration-none text-dark">
+                <div class="card f4u-card">
+                    <div class="card-body d-flex gap-3 align-items-start">
+                        <div style="width:14px;height:52px;border-radius:6px;background-color:{{ n.color }};flex:0 0 14px"></div>
+                        <div>
+                            <span class="badge meta-badge mb-1">{{ n.category }}</span>
+                            <h6 class="fw-bold mb-1">{{ n.title }}</h6>
+                            <small class="text-muted">{{ n.date|date:'d M Y' }} · {{ n.author }}</small>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- ================= FEATURED CLUBS ================= -->
+<div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+    <h5 class="section-title mb-0">Featured Clubs</h5>
+    <a href="{% url 'clubs' %}" class="small text-decoration-none" style="color:#00a651">All clubs →</a>
+</div>
+<div class="row g-3">
+    {% for t in featured_teams %}
+    <div class="col-md-3 col-sm-6">
+        <div class="card f4u-card">
+            <div class="card-body">
+                <div class="text-center mb-2">
+                    {% if t.logo %}<img src="{% static t.logo %}" alt="{{ t.team_name }} logo" class="team-logo" style="width:96px;height:96px">{% else %}<span class="crest mx-auto" style="background-color:{{ t.color }};width:96px;height:96px;flex-basis:96px;font-size:1.3rem">{{ t.initials }}</span>{% endif %}
+                </div>
+                <h6 class="text-center mb-1 fw-bold">{{ t.team_name }}</h6>
+                <p class="text-center text-muted small mb-2">{{ t.country }}</p>
+                <div class="text-center"><span class="badge meta-badge">{{ t.league }}</span></div>
+                <div class="mt-3 text-center">
+                    <a href="{% url 'club_detail' t.pk %}" class="btn btn-outline-success btn-sm">View Details</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'toggle_favourite' t.pk %}" class="btn btn-outline-secondary btn-sm">☆ Favourite</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}
